@@ -274,12 +274,12 @@ def postpreference(request, postid, userpreference):
                 eachpost.dislikes +=1
             upref.save()
             eachpost.save()
-        return redirect(request.POST.get('next', '/'))
+        return render(request, 'whatsthedeal_app/partials/like_dislike.html', context={'post': eachpost, 'postid': postid})
     else:
         eachpost= get_object_or_404(Post, id=postid)
-        context = {'eachpost': eachpost, 'postid': postid}
+        context = {'post': eachpost, 'postid': postid}
 
-        return render (request, 'posts/view.html', context)
+        return render(request, 'whatsthedeal_app/partials/like_dislike.html', context=context)
 
 def clear_notifications(request):
     if request.method == 'POST':

@@ -79,6 +79,16 @@
         });
       });
     }
+
+    document.body.addEventListener('htmx:beforeRequest', function() {
+      window._htmxScrollY = window.scrollY;
+    });
+
+    document.body.addEventListener('htmx:afterSwap', function() {
+      if (typeof window._htmxScrollY === 'number') {
+        window.scrollTo(0, window._htmxScrollY);
+      }
+    });
   });
 </script>
 
