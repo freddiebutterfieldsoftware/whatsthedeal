@@ -24,3 +24,9 @@
         {% include 'whatsthedeal_app/partials/like_dislike.html' with post=post %}
     </div>
 </article>
+<script src="https://unpkg.com/htmx.org@1.6.0"></script>
+<script>
+    document.body.addEventListener('htmx:configRequest', (e) => {
+    e.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
+    })
+</script>

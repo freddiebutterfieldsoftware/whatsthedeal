@@ -1,13 +1,6 @@
-{% if user.is_authenticated %}
-    <form id="likebutton" method="POST" action="{% url 'whatsthedeal:post-preference' post.id 1 %}" style="display:inline">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.build_absolute_uri }}">
-        <button class="btn btn-ghost" type="submit">👍 ({{ post.likes }})</button>
-    </form>
-
-    <form id="dislikebutton" method="POST" action="{% url 'whatsthedeal:post-preference' post.id 2 %}" style="display:inline">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.build_absolute_uri }}">
-        <button class="btn btn-ghost" type="submit">👎 ({{ post.dislikes }})</button>
-    </form>
-{% endif %}
+<div id="likesarea{{ post.id }}">
+    {% if user.is_authenticated %}
+        <button hx-post="{% url 'whatsthedeal:post-preference' post.id 1 %}" id="likebutton" hx-target="#likesarea{{ post.id }}" hx-swap="outerHTML" class="btn btn-ghost">👍 {{ post.likes }}</button>
+        <button hx-post="{% url 'whatsthedeal:post-preference' post.id 2 %}" id="dislikebutton" hx-target="#likesarea{{ post.id }}" hx-swap="outerHTML" class="btn btn-ghost">👎 {{ post.dislikes }}</button>
+    {% endif %}
+</div>
